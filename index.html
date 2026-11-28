@@ -122,9 +122,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .whatsapp-fallback{font-size:12px;color:var(--muted);margin:8px 0 0}
 .whatsapp-fallback a{color:var(--cyan);text-decoration:underline}
 
+
+/* Instagram in-app browser notice */
+.ig-browser-notice{display:none;position:relative;z-index:50;background:#332510;color:#fff2d5;border:1px solid #9a6b25;border-radius:12px;padding:13px 16px;margin:14px auto;max-width:1180px;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.ig-browser-notice strong{color:#ffd98a}.ig-browser-notice button{margin-left:10px;border:1px solid #d6a84e;background:#604315;color:#fff;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+.version-stamp{display:inline-block;margin-left:10px;padding:3px 8px;border:1px solid #53657e;border-radius:6px;color:#a9b8cc;font-size:10px;font-weight:800;letter-spacing:1.5px;vertical-align:middle}
+@media(max-width:600px){.ig-browser-notice{margin:10px 12px;font-size:13px}.ig-browser-notice button{display:block;margin:9px 0 0}}
+
 </style>
 </head>
 <body>
+<div id="igBrowserNotice" class="ig-browser-notice" role="status" aria-live="polite">
+  <strong>Instagram browser notice:</strong> WhatsApp chat and enquiry links may not open correctly inside Instagram. If you tap a WhatsApp button and nothing happens, open this website in Chrome (Android) or Safari (iPhone), then try again.
+  <button type="button" id="dismissIgNotice">Got it</button>
+</div>
+
 <header><div class="wrap nav">
   <a class="brand" href="#home"><span class="logo">⚙</span><span><span data-edit>ZERO ERROR ENGINEERING ROBOTICS</span><small>BUILD • CREATE • INNOVATE</small></span></a>
   <nav class="links"><a href="#products">Products</a><a href="#components">Components</a><a href="#about">About</a><a href="#delivery">Delivery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
@@ -206,7 +218,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 
 </main>
-<footer><div class="wrap footer-row"><span>© <span id="year"></span> <span data-edit>Zero Error Engineering Robotics</span>. All rights reserved.</span><span>Designed for curious minds and builders.</span></div></footer>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> <span data-edit>Zero Error Engineering Robotics</span>. All rights reserved.</span><span>Designed for curious minds and builders. <span class="version-stamp" aria-label="Website version 3">V3</span></span></div></footer>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -225,4 +237,15 @@ if (reviewForm) {
   });
 }
 </script>
+
+// Show a clear warning only to visitors using Instagram's in-app browser.
+(function () {
+  var ua = navigator.userAgent || '';
+  var isInstagram = /Instagram/i.test(ua);
+  var notice = document.getElementById('igBrowserNotice');
+  var dismiss = document.getElementById('dismissIgNotice');
+  if (isInstagram && notice) notice.style.display = 'block';
+  if (dismiss && notice) dismiss.addEventListener('click', function () { notice.style.display = 'none'; });
+})();
+
 </body></html>
